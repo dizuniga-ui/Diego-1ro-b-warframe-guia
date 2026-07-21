@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warframe PS5 - Guía Suprema Tenno</title>
+    <style>
+        :root {
+            --bg-dark: #0a0d12;
+            --card-bg: #131922;
+            --accent-blue: #00d2ff;
+            --accent-gold: #ffd700;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header & Nav */
+        header {
+            background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(10,13,18,0.8) 100%);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--accent-blue);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-blue);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo span { color: #fff; }
+
+        .level-switcher {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-nav {
+            background: #1e293b;
+            color: #fff;
+            border: 1px solid #334155;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav.active {
+            background: var(--accent-blue);
+            color: #000;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 10px rgba(0,210,255,0.5);
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, #b8860b, #ffd700);
+            color: #000;
+            border: 1px solid #fff;
+            font-weight: bold;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-gold:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: radial-gradient(circle, rgba(0,210,255,0.1) 0%, rgba(10,13,18,1) 80%);
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .ps5-badge {
+            background: #00439c;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* Views management */
+        .view-section {
+            display: none;
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .view-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards & Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+        }
+
+        .card h3 {
+            color: var(--accent-blue);
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 0.5rem;
+        }
+
+        .card-gold {
+            border-color: var(--accent-gold);
+        }
+
+        .card-gold h3 {
+            color: var(--accent-gold);
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 0.6rem;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+        }
+
+        /* Mod Section Highlight */
+        .mod-formula {
+            background: #0d131d;
+            border-left: 4px solid var(--accent-blue);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        /* Links */
+        a.external-link {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a.external-link:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            border-top: 1px solid #1e293b;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">WARFRAME <span>PS5</span></div>
+        <nav class="level-switcher">
+            <button class="btn-nav active" onclick="switchView('novice', this)">Principiantes (MR 0-14)</button>
+            <button class="btn-nav" onclick="switchView('advanced', this)">Avanzado (MR 15-25)</button>
+            <button class="btn-nav btn-gold" onclick="switchView('legendary', this)">★ Maestría Legendaria</button>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <span class="ps5-badge">Optimizado para PlayStation 5</span>
+        <h1 id="hero-title">Guía de Iniciación Tenno</h1>
+        <p id="hero-desc">Domina el sistema de mods, elige tu equipamiento inicial y conquista el Mapa Estelar.</p>
+    </div>
+
+    <!-- SECCIÓN PRINCIPIANTES -->
+    <main id="novice" class="view-section active">
+        <h2>Conceptos Básicos del Juego</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>¿Cómo funciona Warframe?</h3>
+                <p>Es un juego de acción cooperativo en tercera persona. Tu objetivo principal es despejar el Mapa Estelar, desbloquear uniones de planetas y subir tu Rango de Maestría (MR) subiendo de nivel a 30 tus armas y Warframes.</p>
+            </div>
+            <div class="card">
+                <h3>Tips PS5</h3>
+                <ul>
+                    <li>Aprovecha la respuesta háptica del DualSense para sentir la cadencia de tiro.</li>
+                    <li>Configura el gatillo adaptativo para mayor precisión.</li>
+                    <li>Aprovecha los tiempos de carga ultra rápidos del SSD para misiones rápidas.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Warframes Iniciales Recomendados</h3>
+                <ul>
+                    <li><strong>Volt:</strong> Excelente control de masas y velocidad.</li>
+                    <li><strong>Excalibur:</strong> Daño cuerpo a cuerpo bruto para jefes.</li>
+                    <li><strong>Rhino (Fácil de farmear):</strong> Su habilidad *Piel de Hierro* te vuelve invulnerable en el juego temprano.</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 2.5rem;">Guía para hacer Daño Tremendo (Sistema de Mods)</h2>
+        <div class="grid">
+            <div class="card" style="grid-column: 1 / -1;">
+                <h3>La Regla de Oro del Daño Multiplicativo</h3>
+                <p>No acumules solo Mods de "Daño Base" (como Serración). La clave está en multiplicar distintas categorías:</p>
+                <div class="mod-formula">
+                    <strong>Fórmula Básica:</strong> Daño Base × Multidisparo × Combinación Elemental × Probabilidad Crítica
+                </div>
+                <h4 style="color:#fff; margin: 1rem 0 0.5rem;">Combinación Elemental Meta (Viral + Sangrado):</h4>
+                <ul>
+                    <li><strong>Frío + Toxina = VIRAL:</strong> Aumenta el daño que recibe la salud del enemigo hasta un +325%.</li>
+                    <li><strong>Corte (Sangrado):</strong> Ignora por completo la armadura del enemigo. Al combinarlo con Viral, el daño es devastador.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECCIÓN AVANZADOS -->
+    <main id="advanced" class="view-section">
+        <h2>Ruta Avanzada (Maestría 15 - 25)</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Liches de Kuva y Hermanas de Parvos</h3>
+                <p>Caza a tus némesis personales para obtener armas variante "Kuva" o "Tenet" con estadísticas masivas y bonus elementales de hasta un 60%.</p>
+            </div>
+            <div class="card">
+                <h3>El Camino de Acero (Steel Path)</h3>
+                <p>El verdadero Endgame inicial. Reinicia el mapa estelar con enemigos +100 niveles y +250% de armadura. Otorga Esencia de Acero para comprar Arcanos para armas.</p>
+            </div>
+            <div class="card">
+                <h3>Cacería de Archontes</h3>
+                <p>Misiones semanales de alta dificultad que otorgan Fragmentos de Archonte para potenciar permanentemente las estadísticas de tus Warframes.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECCIÓN LEGENDARIA -->
+    <main id="legendary" class="view-section">
+        <h2 style="color: var(--accent-gold);">Sección Exclusiva: Rango Legendario (MR 25+)</h2>
+        <div class="grid">
+            <div class="card card-gold">
+                <h3>Min-Maxing y Arcanos Rank 5</h3>
+                <p>Optimización absoluta con build de mods Riven con disposiciones perfectas, Arcanos de Armas (*Merciless*, *Deadhead*) y habilidades del Helmintio optimizadas con Carga de Persistencia.</p>
+            </div>
+            <div class="card card-gold">
+                <h3>Guía de Enlaces Útiles</h3>
+                <p>Recursos indispensables para la comunidad de alto nivel:</p>
+                <ul>
+                    <li><a class="external-link" href="https://warframe.market/" target="_blank">Warframe Market (Comercio Platino)</a></li>
+                    <li><a class="external-link" href="https://overframe.gg/" target="_blank">Overframe (Builds de la Comunidad)</a></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Fan-page no oficial de Warframe para PS5. Desarrollada con la ayuda de Gemini.</p>
+    </footer>
+
+    <script>
+        function switchView(viewId, btn) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.view-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Desactivar botones
+            document.querySelectorAll('.btn-nav').forEach(b => {
+                b.classList.remove('active');
+            });
+
+            // Mostrar la sección seleccionada
+            document.getElementById(viewId).classList.add('active');
+            btn.classList.add('active');
+
+            // Actualizar el texto del Hero según el rango
+            const title = document.getElementById('hero-title');
+            const desc = document.getElementById('hero-desc');
+
+            if(viewId === 'novice') {
+                title.innerText = "Guía de Iniciación Tenno";
+                desc.innerText = "Domina el sistema de mods, elige tu equipamiento inicial y conquista el Mapa Estelar.";
+            } else if(viewId === 'advanced') {
+                title.innerText = "Centro Avanzado Tenno";
+                desc.innerText = "Preparación para el Camino de Acero, Liches de Kuva y optimización de Arcanos.";
+            } else if(viewId === 'legendary') {
+                title.innerText = "Salón Legendario (MR 25+)";
+                desc.innerText = "Min-Maxing absoluto, builds endgame y economía de Platino.";
+            }
+        }
+    </script>
+</body>
+</html>
